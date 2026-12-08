@@ -1,6 +1,6 @@
 # CellPrior
 
-Cell-type-resolved fine-mapping priors from the AlphaGenome 2 API.
+Cell-type-resolved fine-mapping priors from the AlphaGenome 2.
 
 ![CellPrior pipeline overview](figs/docs_overview.png)
 
