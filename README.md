@@ -20,7 +20,7 @@ On TenK10K single-cell caQTLs, AG2 priors discriminate causal from matched non-c
 ## Install
 
 ```bash
-git clone https://github.com/<username>/cellprior.git
+git clone https://github.com/houhaiyang/cellprior.git
 cd cellprior
 pip install .
 ```
