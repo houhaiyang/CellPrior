@@ -1,0 +1,12 @@
+{
+  "top1_obs": 0.9133333333333333,
+  "top3_obs": 0.98,
+  "rankpct_obs": 0.14085185185185184,
+  "n_loci": 150,
+  "auroc_full": 0.49926491681009755,
+  "n_full": 334,
+  "auroc_in_peak": 0.515,
+  "n_in_peak": 20,
+  "auroc_out_peak": 0.49939143135345665,
+  "n_out_peak": 314
+}

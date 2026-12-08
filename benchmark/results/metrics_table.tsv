@@ -1,0 +1,16 @@
+metric	value
+AUROC (full, 168 pos / 166 neg)	0.4840
+AUPRC (full)	0.5165
+AUPRC baseline (full)	0.5030
+AUROC (in-peak stratum, n=20)	0.8900
+AUPRC (in-peak stratum)	0.9242
+AUROC (out-peak stratum, n=314)	0.4677
+AUPRC (out-peak stratum)	0.4706
+AUROC (high-conf PIP>0.9, 141 pos)	0.5003
+AUPRC (high-conf)	0.4919
+Top-1 hit rate (causal ranks #1 of k)	0.4067
+Top-1 random baseline	0.1211
+Top-3 hit rate	0.6400
+Mean causal rank percentile (lower better)	0.3721
+Mean prior mass on causal	0.1154
+Uniform prior mass baseline	0.1211

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellprior"
+version = "0.1.0"
+description = "Cell-type-resolved fine-mapping priors from the AlphaGenome 2 API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Haiyang Hou" },
+  { name = "Shuangsang Fang" },
+  { name = "Lei Cao" },
+]
+keywords = ["fine-mapping", "variant prioritization", "AlphaGenome", "GWAS", "susieR"]
+dependencies = [
+    "alphagenome>=2.0.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "pyarrow>=14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cellprior = "cellprior.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

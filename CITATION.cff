@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use CellPrior in your research, please cite the Bioinformatics Application Note."
+title: "CellPrior: cell-type-conditioned AlphaGenome 2 scores as fine-mapping priors"
+type: software
+version: 0.1.0
+date-released: 2026-12-08
+authors:
+  - family-names: Hou
+    given-names: Haiyang
+    affiliation: "School of Artificial Intelligence, University of Chinese Academy of Sciences, Beijing; BGI Research, Beijing"
+    email: houhaiyang1@genomics.cn
+  - family-names: Fang
+    given-names: Shuangsang
+    affiliation: "BGI Research, Beijing"
+    email: fangshuangsang@genomics.cn
+  - family-names: Cao
+    given-names: Lei
+    affiliation: "BGI Research, Beijing"
+    email: caolei2@genomics.cn
+repository-code: "https://github.com/<username>/cellprior"
+license: MIT
+keywords:
+  - fine-mapping
+  - functional prior
+  - AlphaGenome 2
+  - single-cell caQTL
+  - SuSiE
+  - GWAS
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.<doi>
+    description: "Zenodo archive of the benchmark data and score archives"
