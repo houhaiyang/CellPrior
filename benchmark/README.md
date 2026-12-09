@@ -8,10 +8,10 @@ Reproducible evaluation of CellPrior (AG2-derived fine-mapping priors) against T
 |---|---|---|
 | TenK10K Phase 1 SuSiE fine-mapping tables (26 PBMC immune cell types) | Hugging Face dataset `anglixue/TenK10K_multiome` | CC-BY-4.0 |
 | Reference paper | Xue et al., medRxiv 2025, doi:10.1101/2025.08.27.25334533 | preprint |
-| Score archives (variant-local / peak-centric) | AG2 API queries 2026-12-04 / 2026-12-07 (client `alphagenome` 2.0.0) | see ZENODO_ARCHIVE.md |
+| Score archives (variant-local / peak-centric) | AG2 API queries 2026-12-04 / 2026-12-07 (client `alphagenome` 2.0.0) | see DATA_ARCHIVE.md |
 | Conservation annotations (optional) | UCSC phyloP100way / phastCons100way (hg38) | UCSC |
 
-The gold standard (`data/gold_standard.tsv`, 168 causal + 166 matched negatives) and the score caches (`data/scores.db`, `data/peak_scores.db`) are **large** and are therefore not stored in Git; they are part of the Zenodo archive (see [ZENODO_ARCHIVE.md](ZENODO_ARCHIVE.md)). Small, human-readable products are committed under `results/`.
+The gold standard (`data/gold_standard.tsv`, 168 causal + 166 matched negatives) and the score caches (`data/scores.db`, `data/peak_scores.db`) are **large** and are therefore not stored in Git; they are part of the data archive (see [DATA_ARCHIVE.md](DATA_ARCHIVE.md)). Small, human-readable products are committed under `results/`.
 
 ## Reproduce
 
@@ -56,4 +56,4 @@ Requires an AlphaGenome API key (non-commercial) for step 2 only; all later step
 
 ## Archive & submission checklist
 
-See [ZENODO_ARCHIVE.md](ZENODO_ARCHIVE.md) for the exact file list, hashes, and the upload procedure; the DOI placeholder (`<doi>`) in the manuscript is filled after the Zenodo upload.
+See [DATA_ARCHIVE.md](DATA_ARCHIVE.md) for the exact file list, hashes, and the upload procedure; the `<dataset-name>` placeholder in the manuscript is filled after the dataset is created.
