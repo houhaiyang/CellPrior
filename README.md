@@ -20,8 +20,8 @@ On TenK10K single-cell caQTLs, AG2 priors discriminate causal from matched non-c
 ## Install
 
 ```bash
-git clone https://github.com/houhaiyang/cellprior.git
-cd cellprior
+git clone https://github.com/houhaiyang/CellPrior.git
+cd CellPrior
 pip install .
 ```
 
@@ -68,19 +68,31 @@ Cell-type labels are mapped to AG2 composite conditions (e.g. blood CD14+ monocy
 
 ## Benchmark
 
-The benchmark evaluates AG2-derived priors against SuSiE fine-mapped single-cell caQTLs from the TenK10K Phase 1 study (168 causal + 166 matched negative variants, 150 loci, 26 immune cell types), with **random** and **distance-to-peak** baselines.
+The benchmark evaluates AG2-derived priors against SuSiE fine-mapped single-cell caQTLs from the TenK10K Phase 1 study (26 PBMC immune cell types; 168 causal + 166 matched negative variants; 150 loci with ≥2 candidates), with **random** and **distance-to-peak** baselines. Table 1 below is identical to Table 1 of the companion Application Note; brackets are bootstrap 95% CIs (2,000 resamples, seed 20261207).
 
 | Metric | CellPrior (AG2) | Distance-to-peak | Random/chance |
 |---|---|---|---|
-| Top-1 hit rate (150 loci) | 40.7% [33.3, 48.7] | 91.3% | 12.1% |
+| **Ranking (within-locus)** | | | |
+| Top-1 hit rate (150 loci) | 40.7% [33.3, 48.7] | 91.3% | 12.1% (mean 1/k) |
+| Top-3 hit rate (150 loci) | 64.0% [56.7, 71.3] | 98.0% | 35.3% (mean min(k,3)/k) |
+| Top-1, causal in-peak (10 loci) | 90.0% | 100.0% | 10.0% |
+| Top-1, causal out-of-peak (140 loci) | 37.1% | 90.7% | 12.3% |
+| Mean causal rank percentile (lower is better) | 0.372 | 0.141 | 0.5 |
+| **Classification (causal vs matched)** | | | |
 | AUROC, in-peak (20 variants) | 0.890 [0.710, 1.000] | 0.515 | 0.5 |
 | AUROC, out-of-peak (314 variants) | 0.468 [0.404, 0.533] | 0.499 | 0.5 |
 | AUROC, all pairs (334 variants) | 0.484 [0.421, 0.546] | 0.499 | 0.5 |
-| AUROC, peak-centric out-of-peak (142 pairs) | 0.446 [0.386, 0.508] | --- | 0.5 |
+| AUROC, peak-centric, out-of-peak (142 pairs) | 0.446 [0.386, 0.508] | --- | 0.5 |
+| AUROC, peak-centric, in-peak (10 pairs) | 0.850 [0.600, 1.000] | --- | 0.5 |
+| AUROC, high-confidence subset (141 causal) | 0.500 | --- | 0.5 |
+| AUPRC, in-peak | 0.924 | 0.607 | 0.500 (positive rate) |
+| AUPRC, all pairs | 0.517 | 0.509 | 0.503 (positive rate) |
 
-Honest positioning: AG2 scores **discriminate causal from matched variants inside peaks** (where distance cannot), but as a *within-locus ranking* prior they are dominated by a plain distance-to-peak baseline (91.3% vs 40.7%), and **out-of-peak signal is absent** (0.468). All numbers come from one fixed scoring run; score archives are SHA-256-pinned for reproducibility.
+Notes: chance baselines are mean(1/k) for Top-1, mean(min(k,3)/k) for Top-3, 0.5 for AUROC and rank percentile, and the positive rate for AUPRC; for the in-peak/out-of-peak Top-1 rows the chance value is the stratum-specific mean(1/k). The distance prior has no peak-centric counterpart (`---`), and the high-confidence subset's negatives are distance-matched, so a distance classifier is uninformative by construction (0.499 on all pairs). All numbers come from one fixed scoring run (client `alphagenome` 2.0.0), archived with SHA-256.
 
-See [`benchmark/README.md`](benchmark/README.md) for data sources, the script order to reproduce every number, and the Zenodo archiving checklist.
+**Positioning.** AG2 scores **discriminate causal from matched non-causal variants inside accessibility peaks** (AUROC 0.890), where a distance prior cannot (0.515). As a *within-locus ranking* prior, however, they are dominated by a plain distance-to-peak baseline (40.7% vs 91.3%), and **out-of-peak signal is absent** (0.468); peak-centric re-scoring does not recover it (0.446). Scores should therefore be used as within-locus relative ranks for in-peak variants, not as absolute cross-locus evidence (all-pairs AUROC 0.484, AUPRC 0.517 vs 0.503 baseline).
+
+See [`benchmark/README.md`](benchmark/README.md) for data sources, the script order to reproduce every number, and the data-archiving checklist (GitCode Datasets).
 
 ## Repository layout
 
@@ -89,7 +101,7 @@ See [`benchmark/README.md`](benchmark/README.md) for data sources, the script or
 ├── src/cellprior/          # package (client, cache, priors, export, CLI)
 ├── tests/                  # pytest suite
 ├── examples/               # worked GLB1L example
-├── benchmark/              # gold standard, scripts, results, Zenodo checklist
+├── benchmark/              # gold standard, scripts, results, data-archive checklist
 ├── figs/docs_overview.png  # pipeline schematic (embedded in this README)
 ├── pyproject.toml
 ├── LICENSE                 # MIT

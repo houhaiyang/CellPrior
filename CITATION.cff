@@ -17,7 +17,7 @@ authors:
     given-names: Lei
     affiliation: "BGI Research, Beijing"
     email: caolei2@genomics.cn
-repository-code: "https://github.com/<username>/cellprior"
+repository-code: "https://github.com/houhaiyang/CellPrior"
 license: MIT
 keywords:
   - fine-mapping
@@ -26,7 +26,3 @@ keywords:
   - single-cell caQTL
   - SuSiE
   - GWAS
-identifiers:
-  - type: doi
-    value: 10.5281/zenodo.<doi>
-    description: "Zenodo archive of the benchmark data and score archives"
